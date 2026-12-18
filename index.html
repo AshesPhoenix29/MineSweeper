@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#F4F0FF">
+    <title>MineSweeper Arcade</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="page-shell">
+        <header class="topbar">
+            <a class="brand" href="./" aria-label="MineSweeper home">
+                <span class="brand-mark" aria-hidden="true">💣</span>
+                <span class="brand-copy">
+                    <span class="brand-name">MineSweeper</span>
+                    <span class="brand-tagline">Think fast. Don't explode.</span>
+                </span>
+            </a>
+            <div class="header-actions">
+                <button class="button button-soft button-small" id="sound-toggle" type="button" aria-label="Toggle sound" aria-pressed="false">
+                    <span id="sound-icon" aria-hidden="true">🔇</span>
+                    <span id="sound-label">Sound off</span>
+                </button>
+                <details class="help-menu">
+                    <summary class="button button-soft button-small">
+                        <span class="help-mark" aria-hidden="true">?</span> How to play
+                    </summary>
+                    <div class="help-popover">
+                        <strong>Quick guide</strong>
+                        <p>Left-click to reveal a tile. Right-click or turn on Flag mode to place or remove a flag.</p>
+                        <p>Numbers show how many mines are in the surrounding eight tiles. Reveal every safe tile to win.</p>
+                    </div>
+                </details>
+            </div>
+        </header>
+
+        <section class="game-card" aria-label="Minesweeper game">
+            <div class="stats-row" aria-label="Game statistics">
+                <article class="stat-card stat-mines">
+                    <span class="stat-icon" aria-hidden="true">💣</span>
+                    <div class="stat-copy">
+                        <span class="stat-label">Mines left</span>
+                        <strong class="stat-value" id="mines-left">010</strong>
+                    </div>
+                </article>
+                <article class="stat-card stat-timer">
+                    <span class="stat-icon" aria-hidden="true">⏱️</span>
+                    <div class="stat-copy">
+                        <span class="stat-label">Timer</span>
+                        <strong class="stat-value" id="timer">000</strong>
+                    </div>
+                </article>
+                <article class="stat-card stat-flags">
+                    <span class="stat-icon" aria-hidden="true">🚩</span>
+                    <div class="stat-copy">
+                        <span class="stat-label">Flags</span>
+                        <strong class="stat-value" id="flags">000</strong>
+                    </div>
+                </article>
+            </div>
+
+            <div class="difficulty-section">
+                <span class="section-label">Choose your challenge</span>
+                <div class="difficulty-options" role="group" aria-label="Difficulty">
+                    <button class="difficulty-pill is-selected" type="button" data-level="easy" aria-pressed="true">
+                        <strong>Easy</strong><small>9 × 9 · 10 mines</small>
+                    </button>
+                    <button class="difficulty-pill" type="button" data-level="medium" aria-pressed="false">
+                        <strong>Medium</strong><small>16 × 16 · 40 mines</small>
+                    </button>
+                    <button class="difficulty-pill" type="button" data-level="hard" aria-pressed="false">
+                        <strong>Hard</strong><small>16 × 30 · 99 mines</small>
+                    </button>
+                </div>
+            </div>
+
+            <div class="board-heading">
+                <div>
+                    <span class="board-kicker">Your puzzle</span>
+                    <h1 id="board-title">Easy field</h1>
+                </div>
+                <p class="game-status" id="game-status" role="status" aria-live="polite">Your first click is safe</p>
+            </div>
+
+            <div class="board-stage">
+                <canvas id="game-board" aria-label="Minesweeper board, 9 rows and 9 columns"></canvas>
+                <div class="result-overlay" id="result-overlay" hidden>
+                    <section class="result-card" role="dialog" aria-modal="true" aria-labelledby="result-title">
+                        <div class="confetti" id="confetti" aria-hidden="true" hidden>
+                            <i></i><i></i><i></i><i></i><i></i><i></i>
+                            <i></i><i></i><i></i><i></i><i></i><i></i>
+                        </div>
+                        <span class="result-icon" id="result-icon" aria-hidden="true">🎉</span>
+                        <h2 id="result-title">You Won!</h2>
+                        <p id="result-copy">Brilliant work!</p>
+                        <div class="result-actions">
+                            <button class="button button-soft" id="inspect-board" type="button" hidden>Inspect board</button>
+                            <button class="button button-primary" id="result-action" type="button">Play again</button>
+                        </div>
+                    </section>
+                </div>
+            </div>
+
+            <div class="game-footer">
+                <div class="game-controls">
+                    <button class="button button-soft flag-mode" id="flag-mode" type="button" aria-label="Toggle flag mode" aria-pressed="false">
+                        <span aria-hidden="true">🚩</span> <span id="flag-mode-label">Flag mode</span>
+                    </button>
+                    <button class="button button-soft" id="restart" type="button">
+                        <span class="refresh-icon" aria-hidden="true">↻</span> Restart
+                    </button>
+                    <button class="button button-primary" id="new-game" type="button">
+                        <span aria-hidden="true">✦</span> New game
+                    </button>
+                </div>
+                <p class="quick-tip"><span aria-hidden="true">✨</span> Numbers show how many mines are nearby</p>
+            </div>
+        </section>
+
+        <footer class="page-footer">
+            <span>One little click at a time.</span>
+            <span class="footer-sparkle" aria-hidden="true">✦</span>
+        </footer>
+    </main>
+    <script src="script.js"></script>
+</body>
+</html>
