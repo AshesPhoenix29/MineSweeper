@@ -429,19 +429,39 @@ summary:focus-visible {
 .result-card {
     position: relative;
     isolation: isolate;
-    width: min(100%, 350px);
-    padding: 24px 22px 22px;
-    overflow: hidden;
-    border: 1px solid #FFFFFF;
+    width: min(100%, 410px);
+    max-height: 100%;
+    padding: 22px 22px 18px;
+    overflow-x: hidden;
+    overflow-y: auto;
+    border: 1px solid var(--era-accent, #FFFFFF);
     border-radius: 22px;
-    background: #FFFFFF;
+    background: linear-gradient(145deg, var(--era-background, #FFFFFF), #FFFFFF 72%);
     box-shadow: 0 14px 40px rgba(75, 57, 134, 0.2);
     text-align: center;
+    animation: result-pop 260ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.result-card[data-era="fearless"] { --era-background: #FFF4D5; --era-accent: #F1C75B; }
+.result-card[data-era="red"] { --era-background: #FFF0EE; --era-accent: #D75A51; }
+.result-card[data-era="1989"] { --era-background: #EAF7FF; --era-accent: #66B8E8; }
+.result-card[data-era="reputation"] { --era-background: #F0EDF4; --era-accent: #36313F; }
+.result-card[data-era="lover"] { --era-background: #FFF0F7; --era-accent: #F18BB8; }
+.result-card[data-era="folklore"] { --era-background: #F4F0E7; --era-accent: #A99B7A; }
+.result-card[data-era="evermore"] { --era-background: #F7EEE5; --era-accent: #B67B4D; }
+.result-card[data-era="midnights"] { --era-background: #ECEEFF; --era-accent: #7478C8; }
+.result-card[data-era="ttpd"] { --era-background: #F2F1EE; --era-accent: #77736D; }
+
+@keyframes result-pop {
+    from { opacity: 0; transform: scale(0.94) translateY(8px); }
+    to { opacity: 1; transform: scale(1) translateY(0); }
 }
 
 .result-icon,
+.result-era,
 .result-card h2,
 .result-card p,
+.result-disclaimer,
 .result-actions {
     position: relative;
     z-index: 1;
@@ -451,6 +471,16 @@ summary:focus-visible {
     display: block;
     margin-bottom: 4px;
     font-size: 2.5rem;
+}
+
+.result-era {
+    display: block;
+    margin: -2px 0 5px;
+    color: #766D91;
+    font-size: 0.68rem;
+    font-weight: 850;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
 }
 
 .result-boom-image {
@@ -464,21 +494,50 @@ summary:focus-visible {
 
 .result-card h2 {
     margin: 0;
-    color: var(--primary);
+    color: var(--era-accent, var(--primary));
     font-size: 1.65rem;
     font-weight: 900;
     letter-spacing: -0.05em;
 }
 
 .result-card p {
-    margin: 7px 0 17px;
+    margin: 7px 0 10px;
     color: var(--muted);
     font-size: 0.9rem;
     font-weight: 600;
 }
 
+.result-card .result-detail {
+    margin: 0 0 13px;
+    color: #766D91;
+    font-size: 0.76rem;
+    font-weight: 600;
+    line-height: 1.45;
+}
+
+.result-card .result-achievements {
+    margin: 0 0 13px;
+    padding: 9px 11px;
+    border: 1px solid rgba(118, 86, 246, 0.16);
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.76);
+    color: #5D4C96;
+    font-size: 0.76rem;
+    font-weight: 800;
+    line-height: 1.45;
+}
+
+.result-disclaimer {
+    display: block;
+    margin-top: 12px;
+    color: #9389AF;
+    font-size: 0.62rem;
+    line-height: 1.4;
+}
+
 .result-actions {
     display: flex;
+    flex-direction: column-reverse;
     justify-content: center;
     gap: 9px;
 }

@@ -13,8 +13,11 @@ The game logic is in [`script.js`](./script.js). Each board is a two-dimensional
 - **Neighbor counts:** The game checks the eight cells around each cell and displays the number of nearby mines.
 - **Empty-area reveal:** Revealing a cell with no neighboring mines uses a flood-fill traversal to reveal connected safe cells.
 - **Flags:** Flags can be toggled on unrevealed cells. The mines-left and flags counters update as flags are added or removed.
-- **Timer and game states:** The timer starts on the first reveal and stops when the game ends. Revealing every safe cell wins; revealing a mine loses. The loss screen offers board inspection and a retry.
+- **Timer and game states:** The timer starts on the first reveal and stops when the game ends. Revealing every safe cell wins; revealing a mine loses. The result screen offers board inspection, replay, and a random Swiftie reference.
 - **Sound:** Optional tones are generated in the browser with the Web Audio API; no audio files or server are used.
+- **Swiftie Easter eggs:** Wins and losses choose from 50+ original, outcome-aware references, with rarity weighting and session-level repeat avoidance. Achievements include loss streaks, a comeback, all-difficulty wins, incorrect flags, and a rare Woodvale surprise; broken multi-win streaks also get a tailored reference. Fastest win times are tracked separately for each difficulty.
+
+Swiftie progress and best times are stored in this browser's local storage; they are not sent to a server. Restarting an unfinished board does not count as a completed round. The Swiftie references are fan-made, and the game is not affiliated with or endorsed by Taylor Swift or her team.
 
 The board is drawn on a `<canvas>`. The page structure is in [`index.html`](./index.html), and the layout, colors, and responsive styling are in [`style.css`](./style.css).
 

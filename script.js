@@ -4,13 +4,93 @@ const levels = {
     hard: { rows: 16, columns: 30, mines: 99, title: "Hard field" }
 };
 
-const gameOverMessages = [
-    "A 'no' today doesn't mean 'never'—it just means you're not done yet.",
-    "Every closed door is a test of how badly you want it. Rest if you must, then knock again.",
-    "Let the setback fuel the work. The comeback is always louder than the rejection.",
-    "You don't lose when you get rejected; you only lose when you stop trying.",
-    "Rejection is just a bruised ego, not a broken future. Take the lesson, put in the work, and show up again—persistence eventually outlasts every 'no'."
+const swiftieReferences = [
+    { id: "karma-clears", song: "Karma", era: "midnights", text: "Karma checked the board. You checked every safe tile.", rarity: "common", events: ["win"] },
+    { id: "long-story-win", song: "Long Story Short", era: "evermore", text: "Long story short: the mines did not win this chapter.", rarity: "common", events: ["win", "comeback"] },
+    { id: "enchanted-win", song: "Enchanted", era: "fearless", text: "The board is sparkling, and so is your win.", rarity: "common", events: ["win"] },
+    { id: "shimmer-win", song: "Mirrorball", era: "folklore", text: "You turned a field of mines into a victory lap.", rarity: "common", events: ["win"] },
+    { id: "1989-energy", song: "1989", era: "1989", text: "Main-character energy. The board never stood a chance.", rarity: "common", events: ["win", "comeback"] },
+    { id: "victory-lap", song: "The Eras Tour", era: "lover", text: "The whole board got the front-row version of your talent.", rarity: "common", events: ["win"] },
+    { id: "fearless-win", song: "Fearless", era: "fearless", text: "A bold reveal, a clean board, a very deserved sparkle.", rarity: "common", events: ["win"] },
+    { id: "golden-win", song: "Gold Rush", era: "evermore", text: "Every safe tile found. Consider the gold rush officially yours.", rarity: "common", events: ["win"] },
+    { id: "lover-win", song: "Lover", era: "lover", text: "This board and you? It was always going to be a love story.", rarity: "common", events: ["win"] },
+    { id: "boardroom-win", song: "Mastermind", era: "midnights", text: "The board has reviewed your strategy and would like to applaud.", rarity: "common", events: ["win"] },
+    { id: "sparkle-win", song: "Bejeweled", era: "midnights", text: "A flawless clear. Please allow time for the imaginary paparazzi.", rarity: "common", events: ["win"] },
+    { id: "new-best-bejeweled", song: "Bejeweled", era: "midnights", text: "New fastest time. The imaginary crowd is on its feet.", rarity: "common", events: ["new-best"] },
+    { id: "new-best-1989", song: "1989", era: "1989", text: "Personal best unlocked. This replay deserves a dramatic entrance.", rarity: "rare", events: ["new-best"] },
+    { id: "safe-and-sound", song: "Safe & Sound", era: "folklore", text: "All safe, all sound, and not a single mine in sight.", rarity: "common", events: ["win"] },
+    { id: "confetti-win", song: "The Eras Tour", era: "lover", text: "Confetti budget approved. You earned the full victory moment.", rarity: "common", events: ["win"] },
+    { id: "heart-eyes-win", song: "Lover", era: "lover", text: "You and this win are now officially in the group chat.", rarity: "common", events: ["win"] },
+    { id: "catlike-win", song: "Taylor's Cats", era: "1989", text: "The cats watched silently. One of them may have been impressed.", rarity: "rare", events: ["win", "random"] },
+    { id: "anti-hero-loss", song: "Anti-Hero", era: "midnights", text: "The mines had a strategy meeting. You were not invited.", rarity: "common", events: ["loss"] },
+    { id: "blank-space-loss", song: "Blank Space", era: "1989", text: "A blank space on the board, and one very unhelpful mine.", rarity: "common", events: ["loss", "mistake"] },
+    { id: "minefield-loss", song: "Reputation", era: "reputation", text: "The board chose chaos. You chose one tile too many.", rarity: "common", events: ["loss"] },
+    { id: "red-loss", song: "Red", era: "red", text: "That last click had the emotional range of an autumn album.", rarity: "common", events: ["loss"] },
+    { id: "scarf-loss", song: "All Too Well", era: "red", text: "The scarf is safe. The board, unfortunately, was not.", rarity: "common", events: ["loss", "random"] },
+    { id: "own-kid-loss", song: "You're On Your Own, Kid", era: "midnights", text: "The mines left you on read. A replay is always an option.", rarity: "common", events: ["loss"] },
+    { id: "trouble-loss", song: "I Knew You Were Trouble", era: "red", text: "That tile had suspicious energy from the very beginning.", rarity: "common", events: ["loss", "mistake"] },
+    { id: "tortured-loss", song: "The Tortured Poets Department", era: "ttpd", text: "A dramatic ending, a blank stare, and a board to remember.", rarity: "common", events: ["loss"] },
+    { id: "champagne-loss", song: "Champagne Problems", era: "evermore", text: "The victory party is postponed pending further investigation.", rarity: "common", events: ["broken-win-streak"] },
+    { id: "broken-win-streak", song: "Champagne Problems", era: "evermore", text: "The winning streak had a dramatic exit. The comeback tour is still on.", rarity: "rare", events: ["broken-win-streak"] },
+    { id: "cat-loss", song: "Taylor's Cats", era: "1989", text: "The cats have left the room. They will return for the rematch.", rarity: "common", events: ["loss", "random"] },
+    { id: "clown-loss", song: "Clowning", era: "lover", text: "The prediction was bold. The mine had other plans.", rarity: "common", events: ["loss", "mistake"] },
+    { id: "director-cut", song: "All Too Well (10 Minute Version)", era: "red", text: "This loss deserves a director's cut and a very long post-game analysis.", rarity: "rare", events: ["loss"] },
+    { id: "prophecy-loss", song: "The Prophecy", era: "ttpd", text: "The board's prophecy has been reviewed. The board stands by it.", rarity: "rare", events: ["loss", "streak-loss"] },
+    { id: "down-bad-loss", song: "Down Bad", era: "ttpd", text: "The mines really summoned you here just for that plot twist.", rarity: "rare", events: ["loss", "close-loss"] },
+    { id: "great-war-loss", song: "The Great War", era: "midnights", text: "A fierce battle was fought. The tiny squares won this round.", rarity: "rare", events: ["loss"] },
+    { id: "cruel-close", song: "Cruel Summer", era: "lover", text: "One tiny tile away. This board is being unnecessarily dramatic.", rarity: "common", events: ["close-loss"] },
+    { id: "love-story-close", song: "Love Story", era: "fearless", text: "The happy ending was three safe tiles away. We feel this deeply.", rarity: "common", events: ["close-loss"] },
+    { id: "trying-close", song: "This Is Me Trying", era: "folklore", text: "You were so close the board could hear the victory music warming up.", rarity: "common", events: ["close-loss"] },
+    { id: "one-tile-close", song: "The Archer", era: "lover", text: "Three tiles or fewer from glory. The suspense was personal.", rarity: "common", events: ["close-loss"] },
+    { id: "almost-13", song: "The Lucky 13", era: "fearless", text: "So close to a perfect clear. The universe owes you one.", rarity: "rare", events: ["close-loss"] },
+    { id: "black-dog-streak", song: "The Black Dog", era: "ttpd", text: "The losing streak has a dedicated audience now.", rarity: "rare", events: ["streak-loss"] },
+    { id: "getaway-streak", song: "Getaway Car", era: "reputation", text: "Three losses in: perhaps the mines are driving the getaway car.", rarity: "rare", events: ["streak-loss"] },
+    { id: "snake-streak", song: "Reputation", era: "reputation", text: "The snake has entered the chat. The board has been warned.", rarity: "rare", events: ["streak-loss"] },
+    { id: "prophecy-streak", song: "The Prophecy", era: "ttpd", text: "The prophecy has been updated: a dramatic comeback is pending.", rarity: "rare", events: ["streak-loss"] },
+    { id: "streak-support", song: "You're On Your Own, Kid", era: "midnights", text: "The streak is getting lore. Take a breath, then take your revenge.", rarity: "rare", events: ["streak-loss"] },
+    { id: "repeat-encore", song: "The Eras Tour", era: "lover", text: "An encore? The board did not rehearse for this level of commitment.", rarity: "common", events: ["repeat"] },
+    { id: "repeat-version", song: "Taylor's Version", era: "red", text: "Same board, new era. This time the plot can change.", rarity: "common", events: ["repeat"] },
+    { id: "repeat-groupchat", song: "Surprise Songs", era: "1989", text: "Back already? The group chat is placing its bets.", rarity: "common", events: ["repeat"] },
+    { id: "repeat-persistence", song: "Long Story Short", era: "evermore", text: "You came back for the sequel. We respect the commitment.", rarity: "common", events: ["repeat"] },
+    { id: "wrong-flag", song: "Clownelia Street", era: "lover", text: "That flag was a confident prediction. The evidence disagreed.", rarity: "common", events: ["mistake"] },
+    { id: "wrong-flags", song: "Mastermind", era: "midnights", text: "The flags had a theory. The mines submitted a rebuttal.", rarity: "rare", events: ["mistake"] },
+    { id: "midnight-bonus", song: "Meet Me at Midnight", era: "midnights", text: "Midnight bonus energy: your next reveal gets a tiny imaginary spotlight.", rarity: "rare", events: ["random"] },
+    { id: "bracelet-reward", song: "Friendship Bracelets", era: "lover", text: "Virtual friendship bracelet earned: 'Survived the Minefield'.", rarity: "rare", events: ["random"] },
+    { id: "surprise-song", song: "Surprise Songs", era: "1989", text: "Surprise song of the round: the board's least favorite tile.", rarity: "rare", events: ["random"] },
+    { id: "clowning-prediction", song: "Clowning", era: "lover", text: "A bold theory has entered the chat. The board requests receipts.", rarity: "rare", events: ["random", "mistake"] },
+    { id: "no-its-becky", song: "No, It's Becky!", era: "1989", text: "No, it's Becky! She says the next board is definitely winnable.", rarity: "ultra", events: ["random"] },
+    { id: "woodvale-whisper", song: "Woodvale", era: "folklore", text: "A rare forest whisper: this round is now part of the lore.", rarity: "ultra", events: ["woodvale"] },
+    { id: "easter-egg-13", song: "The Lucky 13", era: "fearless", text: "Thirteen-point energy. The universe has noticed your dedication.", rarity: "ultra", events: ["milestone"] },
+    { id: "easter-egg-snake", song: "Reputation", era: "reputation", text: "A tiny snake has reviewed the board and chosen not to comment.", rarity: "ultra", events: ["streak-loss"] },
+    { id: "easter-egg-eras", song: "The Eras Tour", era: "lover", text: "A surprise bonus from the imaginary tour crew: you are iconic.", rarity: "ultra", events: ["win", "random"] }
 ];
+
+const achievementDefinitions = {
+    reputation: "The Reputation Era 🐍",
+    comeback: "The 1989 Comeback",
+    prophecy: "The Prophecy",
+    bejeweled: "Bejeweled ✨",
+    erasTour: "The Eras Tour",
+    lucky13: "The Lucky 13",
+    clownelia: "Clownelia Street 🤡",
+    torturedPoet: "The Tortured Poet",
+    longStoryShort: "Long Story Short",
+    woodvale: "Woodvale"
+};
+
+const progressStorageKey = "minesweeper-swiftie-progress-v1";
+const recentReferenceIds = [];
+const eraNames = {
+    fearless: "Fearless",
+    red: "Red",
+    "1989": "1989",
+    reputation: "Reputation",
+    lover: "Lover",
+    folklore: "Folklore",
+    evermore: "Evermore",
+    midnights: "Midnights",
+    ttpd: "The Tortured Poets Department"
+};
 
 const directions = [
     [-1, -1], [-1, 0], [-1, 1],
@@ -26,10 +106,15 @@ const flagsElement = document.getElementById("flags");
 const statusElement = document.getElementById("game-status");
 const boardTitleElement = document.getElementById("board-title");
 const resultOverlay = document.getElementById("result-overlay");
+const resultCard = document.querySelector(".result-card");
 const resultIcon = document.getElementById("result-icon");
+const resultEra = document.getElementById("result-era");
 const resultTitle = document.getElementById("result-title");
 const resultCopy = document.getElementById("result-copy");
+const resultDetail = document.getElementById("result-detail");
+const resultAchievements = document.getElementById("result-achievements");
 const resultAction = document.getElementById("result-action");
+const anotherReferenceButton = document.getElementById("another-reference");
 const inspectBoardButton = document.getElementById("inspect-board");
 const confetti = document.getElementById("confetti");
 const soundToggle = document.getElementById("sound-toggle");
@@ -58,6 +143,11 @@ let isInspectingBoard = false;
 let audioContext = null;
 let flagImageReady = false;
 let inspectionImageReady = false;
+let activeReferenceEvents = [];
+let currentReferenceId = null;
+let progressNotice = "";
+let progressSaveNotice = "";
+const playerProgress = loadPlayerProgress();
 
 const flagImage = new Image();
 flagImage.addEventListener("load", () => {
@@ -351,11 +441,229 @@ function hasWon() {
     );
 }
 
+function createDefaultProgress() {
+    return {
+        bestTimes: { easy: null, medium: null, hard: null },
+        consecutiveLosses: 0,
+        consecutiveWins: 0,
+        roundsSinceWin: 0,
+        roundsPlayed: 0,
+        incorrectFlags: 0,
+        levelWins: { easy: false, medium: false, hard: false },
+        unlockedAchievements: []
+    };
+}
+
+function loadPlayerProgress() {
+    try {
+        const saved = window.localStorage.getItem(progressStorageKey);
+        if (!saved) return createDefaultProgress();
+
+        const parsed = JSON.parse(saved);
+        const defaults = createDefaultProgress();
+        const bestTimes = parsed.bestTimes || {};
+        const levelWins = parsed.levelWins || {};
+        const validAchievementIds = Object.keys(achievementDefinitions);
+        return {
+            bestTimes: {
+                easy: Number.isFinite(bestTimes.easy) && bestTimes.easy >= 0 ? bestTimes.easy : null,
+                medium: Number.isFinite(bestTimes.medium) && bestTimes.medium >= 0 ? bestTimes.medium : null,
+                hard: Number.isFinite(bestTimes.hard) && bestTimes.hard >= 0 ? bestTimes.hard : null
+            },
+            consecutiveLosses: Number.isSafeInteger(parsed.consecutiveLosses) && parsed.consecutiveLosses >= 0
+                ? parsed.consecutiveLosses
+                : defaults.consecutiveLosses,
+            consecutiveWins: Number.isSafeInteger(parsed.consecutiveWins) && parsed.consecutiveWins >= 0
+                ? parsed.consecutiveWins
+                : defaults.consecutiveWins,
+            roundsSinceWin: Number.isSafeInteger(parsed.roundsSinceWin) && parsed.roundsSinceWin >= 0
+                ? parsed.roundsSinceWin
+                : defaults.roundsSinceWin,
+            roundsPlayed: Number.isSafeInteger(parsed.roundsPlayed) && parsed.roundsPlayed >= 0
+                ? parsed.roundsPlayed
+                : defaults.roundsPlayed,
+            incorrectFlags: Number.isSafeInteger(parsed.incorrectFlags) && parsed.incorrectFlags >= 0
+                ? parsed.incorrectFlags
+                : defaults.incorrectFlags,
+            levelWins: {
+                easy: levelWins.easy === true,
+                medium: levelWins.medium === true,
+                hard: levelWins.hard === true
+            },
+            unlockedAchievements: Array.isArray(parsed.unlockedAchievements)
+                ? parsed.unlockedAchievements.filter(id => validAchievementIds.includes(id))
+                : []
+        };
+    } catch (error) {
+        progressNotice = "Saved Swiftie progress could not be read; this session will start fresh.";
+        return createDefaultProgress();
+    }
+}
+
+function savePlayerProgress() {
+    try {
+        window.localStorage.setItem(progressStorageKey, JSON.stringify(playerProgress));
+        progressSaveNotice = "";
+        return true;
+    } catch (error) {
+        progressSaveNotice = "Swiftie progress could not be saved in this browser.";
+        return false;
+    }
+}
+
+function unlockAchievement(id, newlyUnlocked) {
+    if (playerProgress.unlockedAchievements.includes(id)) return;
+    playerProgress.unlockedAchievements.push(id);
+    newlyUnlocked.push(achievementDefinitions[id]);
+}
+
+function recordCompletedRound(won) {
+    const previousLossStreak = playerProgress.consecutiveLosses;
+    const previousWinStreak = playerProgress.consecutiveWins;
+    const previousRoundCount = playerProgress.roundsPlayed;
+    const safeTilesLeft = board.reduce((count, boardRow) =>
+        count + boardRow.filter(cell => !cell.isMine && !cell.isRevealed).length,
+    0);
+    const wrongFlags = board.reduce((count, boardRow) =>
+        count + boardRow.filter(cell => cell.isFlagged && !cell.isMine).length,
+    0);
+    const newlyUnlocked = [];
+    let newBest = false;
+
+    playerProgress.roundsPlayed++;
+    playerProgress.incorrectFlags += wrongFlags;
+
+    if (won) {
+        playerProgress.consecutiveLosses = 0;
+        playerProgress.consecutiveWins++;
+        playerProgress.roundsSinceWin = 0;
+        playerProgress.levelWins[currentLevel] = true;
+        const previousBest = playerProgress.bestTimes[currentLevel];
+        newBest = previousBest === null || elapsedSeconds < previousBest;
+        if (newBest) playerProgress.bestTimes[currentLevel] = elapsedSeconds;
+
+        if (previousLossStreak > 0) unlockAchievement("comeback", newlyUnlocked);
+        if (previousLossStreak >= 10) unlockAchievement("longStoryShort", newlyUnlocked);
+        if (newBest) unlockAchievement("bejeweled", newlyUnlocked);
+        if (Object.values(playerProgress.levelWins).every(Boolean)) {
+            unlockAchievement("erasTour", newlyUnlocked);
+        }
+    } else {
+        playerProgress.consecutiveLosses++;
+        playerProgress.consecutiveWins = 0;
+        playerProgress.roundsSinceWin++;
+        if (playerProgress.consecutiveLosses >= 3) unlockAchievement("reputation", newlyUnlocked);
+        if (playerProgress.consecutiveLosses >= 5) unlockAchievement("prophecy", newlyUnlocked);
+    }
+
+    if (playerProgress.roundsPlayed === 13) unlockAchievement("lucky13", newlyUnlocked);
+    if (playerProgress.incorrectFlags >= 5) unlockAchievement("clownelia", newlyUnlocked);
+    if (playerProgress.roundsSinceWin >= 7) unlockAchievement("torturedPoet", newlyUnlocked);
+    if (
+        !playerProgress.unlockedAchievements.includes("woodvale") &&
+        Math.random() < 0.01
+    ) {
+        unlockAchievement("woodvale", newlyUnlocked);
+    }
+
+    savePlayerProgress();
+    return {
+        previousLossStreak,
+        previousWinStreak,
+        previousRoundCount,
+        safeTilesLeft,
+        wrongFlags,
+        newBest,
+        newlyUnlocked,
+        lossStreak: playerProgress.consecutiveLosses
+    };
+}
+
+function chooseSwiftieReference(events, excludedId = null) {
+    const matchesEvents = reference => reference.events.some(event => events.includes(event));
+    let candidates = swiftieReferences.filter(reference =>
+        matchesEvents(reference) &&
+        reference.id !== excludedId &&
+        !recentReferenceIds.includes(reference.id)
+    );
+
+    while (candidates.length === 0 && recentReferenceIds.length > 0) {
+        recentReferenceIds.shift();
+        candidates = swiftieReferences.filter(reference =>
+            matchesEvents(reference) &&
+            reference.id !== excludedId &&
+            !recentReferenceIds.includes(reference.id)
+        );
+    }
+
+    if (candidates.length === 0) {
+        candidates = swiftieReferences.filter(reference =>
+            matchesEvents(reference) && reference.id !== excludedId
+        );
+    }
+    if (candidates.length === 0) {
+        candidates = swiftieReferences.filter(reference => reference.id !== excludedId);
+    }
+
+    const priorityEvents = ["new-best", "woodvale", "milestone", "streak-loss", "broken-win-streak", "comeback", "close-loss", "mistake"];
+    const priorityEvent = priorityEvents.find(event =>
+        events.includes(event) && candidates.some(reference => reference.events.includes(event))
+    );
+    if (priorityEvent) {
+        candidates = candidates.filter(reference => reference.events.includes(priorityEvent));
+    }
+
+    const rarityWeights = { common: 65, rare: 25, ultra: 10 };
+    const availableRarities = Object.keys(rarityWeights).filter(rarity =>
+        candidates.some(reference => reference.rarity === rarity)
+    );
+    const totalWeight = availableRarities.reduce((total, rarity) => total + rarityWeights[rarity], 0);
+    let roll = Math.random() * totalWeight;
+    let selectedRarity = availableRarities[0];
+    for (const rarity of availableRarities) {
+        roll -= rarityWeights[rarity];
+        if (roll < 0) {
+            selectedRarity = rarity;
+            break;
+        }
+    }
+
+    const rarityCandidates = candidates.filter(reference => reference.rarity === selectedRarity);
+    const selected = rarityCandidates[Math.floor(Math.random() * rarityCandidates.length)];
+    recentReferenceIds.push(selected.id);
+    if (recentReferenceIds.length > 10) recentReferenceIds.shift();
+    return selected;
+}
+
+function showSwiftieReference(reference) {
+    currentReferenceId = reference.id;
+    resultCard.dataset.era = reference.era;
+    resultEra.textContent = reference.song === eraNames[reference.era]
+        ? `${eraNames[reference.era]} era`
+        : `${reference.song} · ${eraNames[reference.era]}`;
+    resultCopy.textContent = reference.text;
+}
+
 function finishGame(won, exploded = null) {
+    if (gameOver) return;
     gameOver = true;
     gameWon = won;
     explodedCell = exploded;
     stopTimer();
+    const outcome = recordCompletedRound(won);
+
+    activeReferenceEvents = [won ? "win" : "loss", "random"];
+    if (outcome.previousRoundCount > 0) activeReferenceEvents.push("repeat");
+    if (outcome.newBest) activeReferenceEvents.push("new-best");
+    if (won && outcome.previousLossStreak > 0) activeReferenceEvents.push("comeback");
+    if (!won && outcome.lossStreak >= 3) activeReferenceEvents.push("streak-loss");
+    if (!won && outcome.previousWinStreak >= 2) activeReferenceEvents.push("broken-win-streak");
+    if (!won && outcome.safeTilesLeft <= 3) activeReferenceEvents.push("close-loss");
+    if (outcome.wrongFlags > 0) activeReferenceEvents.push("mistake");
+    if (playerProgress.roundsPlayed === 13) activeReferenceEvents.push("milestone");
+    if (outcome.newlyUnlocked.includes(achievementDefinitions.woodvale)) {
+        activeReferenceEvents.push("woodvale");
+    }
 
     if (!won) {
         board.forEach(boardRow => {
@@ -375,11 +683,29 @@ function finishGame(won, exploded = null) {
         boomImage.className = "result-boom-image";
         resultIcon.append(boomImage);
     }
-    resultTitle.textContent = won ? "You Won!" : "Boom! Game Over";
-    resultCopy.textContent = won
-        ? `Every safe spot found in ${elapsedSeconds} seconds.`
-        : gameOverMessages[Math.floor(Math.random() * gameOverMessages.length)];
-    resultAction.textContent = won ? "Play again" : "Try again";
+    resultTitle.textContent = won
+        ? outcome.newBest ? "New Personal Best!" : "You Won!"
+        : outcome.lossStreak >= 5
+            ? "The Tortured Poets Department"
+            : outcome.lossStreak >= 3
+                ? "Welcome to Your Reputation Era"
+                : "Boom! Game Over";
+    const details = won
+        ? `Board cleared in ${elapsedSeconds} seconds on ${levels[currentLevel].title}.${outcome.newBest ? " New fastest time for this difficulty!" : ""}`
+        : outcome.safeTilesLeft <= 3
+            ? `Only ${outcome.safeTilesLeft} safe ${outcome.safeTilesLeft === 1 ? "tile" : "tiles"} remained.`
+            : `${outcome.lossStreak} ${outcome.lossStreak === 1 ? "loss" : "losses"} in a row.`;
+    resultDetail.textContent = outcome.wrongFlags > 0
+        ? `${details} ${outcome.wrongFlags} misplaced ${outcome.wrongFlags === 1 ? "flag" : "flags"} found.`
+        : details;
+    const progressMessages = [progressNotice, progressSaveNotice].filter(Boolean);
+    if (progressMessages.length) resultDetail.textContent += ` ${progressMessages.join(" ")}`;
+    resultAchievements.textContent = outcome.newlyUnlocked.length
+        ? `Achievement unlocked: ${outcome.newlyUnlocked.join(" · ")}`
+        : "";
+    resultAchievements.hidden = outcome.newlyUnlocked.length === 0;
+    showSwiftieReference(chooseSwiftieReference(activeReferenceEvents));
+    resultAction.textContent = "Play again (Taylor's Version)";
     inspectBoardButton.hidden = won;
     confetti.hidden = !won;
     resultOverlay.hidden = false;
@@ -539,6 +865,10 @@ flagModeButton.addEventListener("click", () => {
 
 resultAction.addEventListener("click", () => resetGame("New game ready. Your first click is safe."));
 
+anotherReferenceButton.addEventListener("click", () => {
+    showSwiftieReference(chooseSwiftieReference(activeReferenceEvents, currentReferenceId));
+});
+
 inspectBoardButton.addEventListener("click", () => {
     isInspectingBoard = true;
     resultOverlay.hidden = true;
@@ -569,3 +899,4 @@ board = createBoard();
 resizeBoard();
 updateStats();
 drawBoard();
+if (progressNotice) setStatus(progressNotice);
