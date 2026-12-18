@@ -2,6 +2,8 @@
 
 A responsive, browser-based Minesweeper game built with plain HTML, CSS, and JavaScript. It runs entirely in the browser: there is no server-side game backend, database, account, or build step.
 
+**Live demo:** https://AshesPhoenix29.github.io/MineSweeper/
+
 ## How the game works
 
 The game logic is in [`script.js`](./script.js). Each board is a two-dimensional array of cells. A cell tracks whether it contains a mine, has been revealed or flagged, and how many neighboring mines it has.
@@ -45,7 +47,13 @@ Then visit `http://localhost:8000` in your browser. Stop the server with `Ctrl+C
 
 ## Deploy with GitHub Pages
 
-GitHub Pages serves this as a static site, so no backend hosting is required. Keep all game files and images together in this folder:
+The game is deployed at:
+
+```text
+https://AshesPhoenix29.github.io/MineSweeper/
+```
+
+GitHub Pages serves this static site, so no backend hosting or build step is required. The repository root contains all required game files and images:
 
 - `index.html`
 - `script.js`
@@ -54,18 +62,11 @@ GitHub Pages serves this as a static site, so no backend hosting is required. Ke
 - `Boom.png`
 - `Redirect Notice.png`
 
-If the GitHub repository root is the parent project folder and this game is in its `deployed/` subfolder, GitHub Actions only discovers workflows stored at the **repository root** under `.github/workflows/`. Place the Pages workflow at:
+GitHub Actions discovers workflows from `.github/workflows/`. This repository uses [`.github/workflows/pages.yml`](./.github/workflows/pages.yml), which:
 
-```text
-.github/workflows/pages.yml
-```
+- Runs on pushes to `main` and on manual workflow dispatch
+- Enables GitHub Pages when needed
+- Uploads the repository root as the Pages artifact
+- Deploys the artifact to GitHub Pages
 
-The workflow artifact path should be `./deployed`. A workflow stored at `deployed/.github/workflows/pages.yml` will not be discovered when the parent project folder is the repository root.
-
-In the repository, open **Settings → Pages** and choose **GitHub Actions** as the deployment source. Push to the branch configured in the workflow (the provided workflow uses `main`), then check the **Actions** tab for deployment status. Once it succeeds, the public site URL is:
-
-```text
-https://YOUR-USERNAME.github.io/YOUR-REPOSITORY/
-```
-
-The repository and Pages site must be public for anyone to access the link. If you instead make `deployed/` itself the repository root, store the workflow in that repository's `.github/workflows/` and set its artifact path to `.`.
+In the repository, open **Settings → Pages** and confirm **GitHub Actions** is selected as the deployment source. The workflow can also be started manually from **Actions → Deploy Minesweeper to GitHub Pages → Run workflow**.
