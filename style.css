@@ -12,7 +12,9 @@
     --card: #FFFFFF;
 }
 
-* {
+*,
+*::before,
+*::after {
     box-sizing: border-box;
 }
 
@@ -416,6 +418,7 @@ summary:focus-visible {
     display: grid;
     place-items: center;
     padding: 18px;
+    border-radius: inherit;
     background: rgba(244, 240, 255, 0.78);
     backdrop-filter: blur(5px);
 }
@@ -442,15 +445,16 @@ summary:focus-visible {
     animation: result-pop 260ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
 }
 
-.result-card[data-era="fearless"] { --era-background: #FFF4D5; --era-accent: #F1C75B; }
-.result-card[data-era="red"] { --era-background: #FFF0EE; --era-accent: #D75A51; }
-.result-card[data-era="1989"] { --era-background: #EAF7FF; --era-accent: #66B8E8; }
-.result-card[data-era="reputation"] { --era-background: #F0EDF4; --era-accent: #36313F; }
-.result-card[data-era="lover"] { --era-background: #FFF0F7; --era-accent: #F18BB8; }
-.result-card[data-era="folklore"] { --era-background: #F4F0E7; --era-accent: #A99B7A; }
-.result-card[data-era="evermore"] { --era-background: #F7EEE5; --era-accent: #B67B4D; }
-.result-card[data-era="midnights"] { --era-background: #ECEEFF; --era-accent: #7478C8; }
-.result-card[data-era="ttpd"] { --era-background: #F2F1EE; --era-accent: #77736D; }
+.result-card[data-era="fearless"]   { --era-background: #FFF4D5; --era-accent: #F1C75B; --era-ink: #9A7210; }
+.result-card[data-era="speak-now"]  { --era-background: #F4ECFF; --era-accent: #A573E0; --era-ink: #6D3BA8; }
+.result-card[data-era="red"]        { --era-background: #FFF0EE; --era-accent: #D75A51; --era-ink: #B33A32; }
+.result-card[data-era="1989"]       { --era-background: #EAF7FF; --era-accent: #66B8E8; --era-ink: #1F78AD; }
+.result-card[data-era="reputation"] { --era-background: #F0EDF4; --era-accent: #36313F; --era-ink: #27232E; }
+.result-card[data-era="lover"]      { --era-background: #FFF0F7; --era-accent: #F18BB8; --era-ink: #B9447A; }
+.result-card[data-era="folklore"]   { --era-background: #F4F0E7; --era-accent: #A99B7A; --era-ink: #6B6048; }
+.result-card[data-era="evermore"]   { --era-background: #F7EEE5; --era-accent: #B67B4D; --era-ink: #8C552B; }
+.result-card[data-era="midnights"]  { --era-background: #ECEEFF; --era-accent: #7478C8; --era-ink: #474B9E; }
+.result-card[data-era="ttpd"]       { --era-background: #F2F1EE; --era-accent: #77736D; --era-ink: #4E4A45; }
 
 @keyframes result-pop {
     from { opacity: 0; transform: scale(0.94) translateY(8px); }
@@ -483,7 +487,7 @@ summary:focus-visible {
     text-transform: uppercase;
 }
 
-.result-boom-image {
+.result-image {
     display: block;
     width: 96px;
     height: 96px;
@@ -494,7 +498,7 @@ summary:focus-visible {
 
 .result-card h2 {
     margin: 0;
-    color: var(--era-accent, var(--primary));
+    color: var(--era-ink, var(--era-accent, var(--primary)));
     font-size: 1.65rem;
     font-weight: 900;
     letter-spacing: -0.05em;
@@ -502,9 +506,10 @@ summary:focus-visible {
 
 .result-card p {
     margin: 7px 0 10px;
-    color: var(--muted);
-    font-size: 0.9rem;
+    color: #5D5575;
+    font-size: 0.95rem;
     font-weight: 600;
+    line-height: 1.5;
 }
 
 .result-card .result-detail {
@@ -544,8 +549,10 @@ summary:focus-visible {
 
 .confetti {
     position: absolute;
-    z-index: 0;
+    z-index: -1;
     inset: 0;
+    overflow: hidden;
+    border-radius: inherit;
     pointer-events: none;
 }
 
@@ -747,8 +754,8 @@ summary:focus-visible {
         font-size: 1.4rem;
     }
 
-    .result-actions {
-        flex-wrap: wrap;
+    #game-board[data-columns="30"] {
+        max-width: none;
     }
 
     .confetti i:nth-child(odd) { --x: -70px; }
@@ -890,10 +897,6 @@ summary:focus-visible {
 
     .board-stage {
         padding: 3px;
-    }
-
-    #game-board[data-columns="30"] {
-        max-width: none;
     }
 
     .game-footer {

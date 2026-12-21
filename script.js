@@ -4,84 +4,112 @@ const levels = {
     hard: { rows: 16, columns: 30, mines: 99, title: "Hard field" }
 };
 
+const resultImages = {
+    win: [
+        "Taylor Alison Swift 💕.png",
+        "Taylor at Cheifs game.png",
+        "taylor swift pic ♡.png",
+        "Taylor Swift ♥️ Grammys 2025.png"
+    ],
+    loss: [
+        "all too well taylor swift.png",
+        "Taylor Swift.png",
+        "taylor swift_all too well_whisper.png",
+        "taylorswift  taylor  AI  taylorswiftAI.png"
+    ]
+};
+const lastResultImage = { win: null, loss: null };
+
 const swiftieReferences = [
-    { id: "karma-clears", song: "Karma", era: "midnights", text: "Karma checked the board. You checked every safe tile.", rarity: "common", events: ["win"] },
-    { id: "long-story-win", song: "Long Story Short", era: "evermore", text: "Long story short: the mines did not win this chapter.", rarity: "common", events: ["win", "comeback"] },
-    { id: "enchanted-win", song: "Enchanted", era: "fearless", text: "The board is sparkling, and so is your win.", rarity: "common", events: ["win"] },
-    { id: "shimmer-win", song: "Mirrorball", era: "folklore", text: "You turned a field of mines into a victory lap.", rarity: "common", events: ["win"] },
-    { id: "1989-energy", song: "1989", era: "1989", text: "Main-character energy. The board never stood a chance.", rarity: "common", events: ["win", "comeback"] },
-    { id: "victory-lap", song: "The Eras Tour", era: "lover", text: "The whole board got the front-row version of your talent.", rarity: "common", events: ["win"] },
-    { id: "fearless-win", song: "Fearless", era: "fearless", text: "A bold reveal, a clean board, a very deserved sparkle.", rarity: "common", events: ["win"] },
-    { id: "golden-win", song: "Gold Rush", era: "evermore", text: "Every safe tile found. Consider the gold rush officially yours.", rarity: "common", events: ["win"] },
-    { id: "lover-win", song: "Lover", era: "lover", text: "This board and you? It was always going to be a love story.", rarity: "common", events: ["win"] },
-    { id: "boardroom-win", song: "Mastermind", era: "midnights", text: "The board has reviewed your strategy and would like to applaud.", rarity: "common", events: ["win"] },
-    { id: "sparkle-win", song: "Bejeweled", era: "midnights", text: "A flawless clear. Please allow time for the imaginary paparazzi.", rarity: "common", events: ["win"] },
-    { id: "new-best-bejeweled", song: "Bejeweled", era: "midnights", text: "New fastest time. The imaginary crowd is on its feet.", rarity: "common", events: ["new-best"] },
-    { id: "new-best-1989", song: "1989", era: "1989", text: "Personal best unlocked. This replay deserves a dramatic entrance.", rarity: "rare", events: ["new-best"] },
-    { id: "safe-and-sound", song: "Safe & Sound", era: "folklore", text: "All safe, all sound, and not a single mine in sight.", rarity: "common", events: ["win"] },
-    { id: "confetti-win", song: "The Eras Tour", era: "lover", text: "Confetti budget approved. You earned the full victory moment.", rarity: "common", events: ["win"] },
-    { id: "heart-eyes-win", song: "Lover", era: "lover", text: "You and this win are now officially in the group chat.", rarity: "common", events: ["win"] },
-    { id: "catlike-win", song: "Taylor's Cats", era: "1989", text: "The cats watched silently. One of them may have been impressed.", rarity: "rare", events: ["win", "random"] },
-    { id: "anti-hero-loss", song: "Anti-Hero", era: "midnights", text: "The mines had a strategy meeting. You were not invited.", rarity: "common", events: ["loss"] },
-    { id: "blank-space-loss", song: "Blank Space", era: "1989", text: "A blank space on the board, and one very unhelpful mine.", rarity: "common", events: ["loss", "mistake"] },
-    { id: "minefield-loss", song: "Reputation", era: "reputation", text: "The board chose chaos. You chose one tile too many.", rarity: "common", events: ["loss"] },
-    { id: "red-loss", song: "Red", era: "red", text: "That last click had the emotional range of an autumn album.", rarity: "common", events: ["loss"] },
-    { id: "scarf-loss", song: "All Too Well", era: "red", text: "The scarf is safe. The board, unfortunately, was not.", rarity: "common", events: ["loss", "random"] },
-    { id: "own-kid-loss", song: "You're On Your Own, Kid", era: "midnights", text: "The mines left you on read. A replay is always an option.", rarity: "common", events: ["loss"] },
-    { id: "trouble-loss", song: "I Knew You Were Trouble", era: "red", text: "That tile had suspicious energy from the very beginning.", rarity: "common", events: ["loss", "mistake"] },
-    { id: "tortured-loss", song: "The Tortured Poets Department", era: "ttpd", text: "A dramatic ending, a blank stare, and a board to remember.", rarity: "common", events: ["loss"] },
-    { id: "champagne-loss", song: "Champagne Problems", era: "evermore", text: "The victory party is postponed pending further investigation.", rarity: "common", events: ["broken-win-streak"] },
-    { id: "broken-win-streak", song: "Champagne Problems", era: "evermore", text: "The winning streak had a dramatic exit. The comeback tour is still on.", rarity: "rare", events: ["broken-win-streak"] },
-    { id: "cat-loss", song: "Taylor's Cats", era: "1989", text: "The cats have left the room. They will return for the rematch.", rarity: "common", events: ["loss", "random"] },
-    { id: "clown-loss", song: "Clowning", era: "lover", text: "The prediction was bold. The mine had other plans.", rarity: "common", events: ["loss", "mistake"] },
-    { id: "director-cut", song: "All Too Well (10 Minute Version)", era: "red", text: "This loss deserves a director's cut and a very long post-game analysis.", rarity: "rare", events: ["loss"] },
-    { id: "prophecy-loss", song: "The Prophecy", era: "ttpd", text: "The board's prophecy has been reviewed. The board stands by it.", rarity: "rare", events: ["loss", "streak-loss"] },
-    { id: "down-bad-loss", song: "Down Bad", era: "ttpd", text: "The mines really summoned you here just for that plot twist.", rarity: "rare", events: ["loss", "close-loss"] },
-    { id: "great-war-loss", song: "The Great War", era: "midnights", text: "A fierce battle was fought. The tiny squares won this round.", rarity: "rare", events: ["loss"] },
-    { id: "cruel-close", song: "Cruel Summer", era: "lover", text: "One tiny tile away. This board is being unnecessarily dramatic.", rarity: "common", events: ["close-loss"] },
-    { id: "love-story-close", song: "Love Story", era: "fearless", text: "The happy ending was three safe tiles away. We feel this deeply.", rarity: "common", events: ["close-loss"] },
-    { id: "trying-close", song: "This Is Me Trying", era: "folklore", text: "You were so close the board could hear the victory music warming up.", rarity: "common", events: ["close-loss"] },
-    { id: "one-tile-close", song: "The Archer", era: "lover", text: "Three tiles or fewer from glory. The suspense was personal.", rarity: "common", events: ["close-loss"] },
-    { id: "almost-13", song: "The Lucky 13", era: "fearless", text: "So close to a perfect clear. The universe owes you one.", rarity: "rare", events: ["close-loss"] },
-    { id: "black-dog-streak", song: "The Black Dog", era: "ttpd", text: "The losing streak has a dedicated audience now.", rarity: "rare", events: ["streak-loss"] },
-    { id: "getaway-streak", song: "Getaway Car", era: "reputation", text: "Three losses in: perhaps the mines are driving the getaway car.", rarity: "rare", events: ["streak-loss"] },
-    { id: "snake-streak", song: "Reputation", era: "reputation", text: "The snake has entered the chat. The board has been warned.", rarity: "rare", events: ["streak-loss"] },
-    { id: "prophecy-streak", song: "The Prophecy", era: "ttpd", text: "The prophecy has been updated: a dramatic comeback is pending.", rarity: "rare", events: ["streak-loss"] },
-    { id: "streak-support", song: "You're On Your Own, Kid", era: "midnights", text: "The streak is getting lore. Take a breath, then take your revenge.", rarity: "rare", events: ["streak-loss"] },
-    { id: "repeat-encore", song: "The Eras Tour", era: "lover", text: "An encore? The board did not rehearse for this level of commitment.", rarity: "common", events: ["repeat"] },
-    { id: "repeat-version", song: "Taylor's Version", era: "red", text: "Same board, new era. This time the plot can change.", rarity: "common", events: ["repeat"] },
-    { id: "repeat-groupchat", song: "Surprise Songs", era: "1989", text: "Back already? The group chat is placing its bets.", rarity: "common", events: ["repeat"] },
-    { id: "repeat-persistence", song: "Long Story Short", era: "evermore", text: "You came back for the sequel. We respect the commitment.", rarity: "common", events: ["repeat"] },
-    { id: "wrong-flag", song: "Clownelia Street", era: "lover", text: "That flag was a confident prediction. The evidence disagreed.", rarity: "common", events: ["mistake"] },
-    { id: "wrong-flags", song: "Mastermind", era: "midnights", text: "The flags had a theory. The mines submitted a rebuttal.", rarity: "rare", events: ["mistake"] },
-    { id: "midnight-bonus", song: "Meet Me at Midnight", era: "midnights", text: "Midnight bonus energy: your next reveal gets a tiny imaginary spotlight.", rarity: "rare", events: ["random"] },
-    { id: "bracelet-reward", song: "Friendship Bracelets", era: "lover", text: "Virtual friendship bracelet earned: 'Survived the Minefield'.", rarity: "rare", events: ["random"] },
-    { id: "surprise-song", song: "Surprise Songs", era: "1989", text: "Surprise song of the round: the board's least favorite tile.", rarity: "rare", events: ["random"] },
-    { id: "clowning-prediction", song: "Clowning", era: "lover", text: "A bold theory has entered the chat. The board requests receipts.", rarity: "rare", events: ["random", "mistake"] },
-    { id: "no-its-becky", song: "No, It's Becky!", era: "1989", text: "No, it's Becky! She says the next board is definitely winnable.", rarity: "ultra", events: ["random"] },
-    { id: "woodvale-whisper", song: "Woodvale", era: "folklore", text: "A rare forest whisper: this round is now part of the lore.", rarity: "ultra", events: ["woodvale"] },
-    { id: "easter-egg-13", song: "The Lucky 13", era: "fearless", text: "Thirteen-point energy. The universe has noticed your dedication.", rarity: "ultra", events: ["milestone"] },
-    { id: "easter-egg-snake", song: "Reputation", era: "reputation", text: "A tiny snake has reviewed the board and chosen not to comment.", rarity: "ultra", events: ["streak-loss"] },
-    { id: "easter-egg-eras", song: "The Eras Tour", era: "lover", text: "A surprise bonus from the imaginary tour crew: you are iconic.", rarity: "ultra", events: ["win", "random"] }
+    // --- WINS & NEW BESTS ---
+    { id: "karma-clears", song: "Karma", era: "midnights", text: "Karma is a cat purring in your lap 'cause you dodged every single mine.", rarity: "common", events: ["win"] },
+    { id: "long-story-win", song: "Long Story Short", era: "evermore", text: "Long story short, it was a bad time. Long story short, you survived.", rarity: "common", events: ["win", "comeback"] },
+    { id: "enchanted-win", song: "Enchanted", era: "speak-now", text: "This board was sparkling—don't let it go. Enchanted to beat you.", rarity: "common", events: ["win"] },
+    { id: "shimmer-win", song: "mirrorball", era: "folklore", text: "Still on your tallest tiptoes, spinning in your highest heels, clearing every tile.", rarity: "common", events: ["win"] },
+    { id: "1989-energy", song: "Style", era: "1989", text: "Clean sweep. You never go out of Style.", rarity: "common", events: ["win", "comeback"] },
+    { id: "victory-lap", song: "The Eras Tour", era: "lover", text: "3.5 hours, zero skips, zero mines detonated. Certified headliner.", rarity: "common", events: ["win"] },
+    { id: "fearless-win", song: "Fearless", era: "fearless", text: "Clicked straight into the storm in your best dress, fearless.", rarity: "common", events: ["win"] },
+    { id: "golden-win", song: "gold rush", era: "evermore", text: "Everybody wants this clear rate. Walking away with the whole gold rush.", rarity: "common", events: ["win"] },
+    { id: "lover-win", song: "Lover", era: "lover", text: "Can I go where you go? Clearly yes, because you didn't hit a single mine.", rarity: "common", events: ["win"] },
+    { id: "boardroom-win", song: "Mastermind", era: "midnights", text: "What if I told you none of those flags were accidental? Pure Mastermind.", rarity: "common", events: ["win"] },
+    { id: "sparkle-win", song: "Bejeweled", era: "midnights", text: "Best believe you're still bejeweled. You just made the whole grid shimmer.", rarity: "common", events: ["win"] },
+    { id: "new-best-bejeweled", song: "Bejeweled", era: "midnights", text: "New fastest time! NICE! (Yes, the sparkle sound effect just played in your head.)", rarity: "common", events: ["new-best"] },
+    { id: "new-best-1989", song: "Out of the Woods", era: "1989", text: "Are we out of the woods yet? Yes—and in record time.", rarity: "rare", events: ["new-best"] },
+    { id: "safe-and-sound", song: "Safe & Sound", era: "red", text: "Not a single mine went off. You made it out Safe & Sound.", rarity: "common", events: ["win"] },
+    { id: "confetti-win", song: "Long Live", era: "speak-now", text: "I had the time of my life fighting mines with you. Bring on all the pretenders.", rarity: "common", events: ["win"] },
+    { id: "heart-eyes-win", song: "the 1", era: "folklore", text: "You're doing good, you're on some new streak. Truly the 1.", rarity: "common", events: ["win"] },
+    { id: "catlike-win", song: "Olivia, Meredith & Benjamin", era: "1989", text: "Olivia Benson, Meredith Grey, and Benjamin Button all approve of that clear.", rarity: "rare", events: ["win", "random"] },
+
+    // --- LOSSES & BROKEN STREAKS ---
+    { id: "anti-hero-loss", song: "Anti-Hero", era: "midnights", text: "It's me, hi. I clicked the mine, it's me.", rarity: "common", events: ["loss"] },
+    { id: "blank-space-loss", song: "Blank Space", era: "1989", text: "You saw a Blank Space, clicked it anyway, and wrote your own obituary.", rarity: "common", events: ["loss", "mistake"] },
+    { id: "minefield-loss", song: "Look What You Made Me Do", era: "reputation", text: "The old board can't come to the phone right now. Why? Oh, 'cause you blew it up.", rarity: "common", events: ["loss"] },
+    { id: "red-loss", song: "Red", era: "red", text: "Clicking that square was like driving a new Maserati down a dead-end street.", rarity: "common", events: ["loss"] },
+    { id: "scarf-loss", song: "All Too Well", era: "red", text: "You lost the round, but at least you didn't leave your scarf at his sister's house.", rarity: "common", events: ["loss", "random"] },
+    { id: "own-kid-loss", song: "You're On Your Own, Kid", era: "midnights", text: "You're on your own, kid. Even the clue numbers couldn't save that guess.", rarity: "common", events: ["loss"] },
+    { id: "trouble-loss", song: "I Knew You Were Trouble", era: "red", text: "You knew that tile was trouble when you hovered in. Shame on you.", rarity: "common", events: ["loss", "mistake"] },
+    { id: "tortured-loss", song: "The Tortured Poets Department", era: "ttpd", text: "You're not Dylan Thomas, you're not Patti Smith, and you're definitely not clearing this grid.", rarity: "common", events: ["loss"] },
+    { id: "champagne-loss", song: "champagne problems", era: "evermore", text: "She would've made such a lovely win streak... what a shame you clicked that tile.", rarity: "common", events: ["broken-win-streak"] },
+    { id: "broken-win-streak", song: "All Too Well (10 Minute Version)", era: "red", text: "So casually cruel in the name of being honest—that mine just shattered your streak.", rarity: "rare", events: ["broken-win-streak"] },
+    { id: "cat-loss", song: "Meredith Grey", era: "red", text: "Meredith Grey is glaring at your last click with maximum judgment.", rarity: "common", events: ["loss", "random"] },
+    { id: "clown-loss", song: "Rep TV Clowning", era: "reputation", text: "Put on the clown makeup. You swore that tile was safe like you swore Rep TV was dropping Friday.", rarity: "common", events: ["loss", "mistake"] },
+    { id: "director-cut", song: "All Too Well (10 Minute Version)", era: "red", text: "You didn't even survive the bridge, let alone the 10-minute version.", rarity: "rare", events: ["loss"] },
+    { id: "prophecy-loss", song: "The Prophecy", era: "ttpd", text: "Please, I've been on my knees—change the prophecy (and move that mine).", rarity: "rare", events: ["loss", "streak-loss"] },
+    { id: "down-bad-loss", song: "Down Bad", era: "ttpd", text: "Now I'm down bad crying at the Minesweeper board. Everything comes out teenage petulance.", rarity: "rare", events: ["loss", "close-loss"] },
+    { id: "great-war-loss", song: "The Great War", era: "midnights", text: "You survived the Ticketmaster Great War, only to fall to a tiny grey square.", rarity: "rare", events: ["loss"] },
+
+    // --- CLOSE LOSSES ---
+    { id: "cruel-close", song: "Cruel Summer", era: "lover", text: "Devils roll the dice, angels roll their eyes—and you lost a 50/50 on the final stretch.", rarity: "common", events: ["close-loss"] },
+    { id: "love-story-close", song: "Love Story", era: "fearless", text: "Romeo, save me—I was three safe tiles away and clicked a bomb.", rarity: "common", events: ["close-loss"] },
+    { id: "trying-close", song: "this is me trying", era: "folklore", text: "Blowing up with barely any tiles left? At least you're trying.", rarity: "common", events: ["close-loss"] },
+    { id: "one-tile-close", song: "The Archer", era: "lover", text: "I've been the archer, I've been the prey—and that last tile just got me.", rarity: "common", events: ["close-loss"] },
+    { id: "almost-13", song: "Lucky 13", era: "fearless", text: "Painted a 13 on your hand for luck and STILL missed by a hair.", rarity: "rare", events: ["close-loss"] },
+
+    // --- LOSING STREAKS ---
+    { id: "black-dog-streak", song: "The Black Dog", era: "ttpd", text: "Old habits die screaming—and apparently so does your win rate.", rarity: "rare", events: ["streak-loss"] },
+    { id: "getaway-streak", song: "Getaway Car", era: "reputation", text: "Nothing good starts in a getaway car, especially not three straight blind guesses.", rarity: "rare", events: ["streak-loss"] },
+    { id: "snake-streak", song: "This Is Why We Can't Have Nice Things", era: "reputation", text: "This is why we can't have nice things, darling—because you keep detonating them.", rarity: "rare", events: ["streak-loss"] },
+    { id: "prophecy-streak", song: "I Can Do It With a Broken Heart", era: "ttpd", text: "I'm so depressed, I act like it's my birthday... every time I hit New Game.", rarity: "rare", events: ["streak-loss"] },
+    { id: "streak-support", song: "Shake It Off", era: "1989", text: "Mines gonna blow, blow, blow, blow, blow. Shake it off and run it back.", rarity: "rare", events: ["streak-loss"] },
+
+    // --- REPLAYS & MISTAKES ---
+    { id: "repeat-encore", song: "The Eras Tour", era: "lover", text: "Back for Night 2? Hope you don't lose your favorite song—or your favorite tile.", rarity: "common", events: ["repeat"] },
+    { id: "repeat-version", song: "Taylor's Version", era: "red", text: "Re-recording this board so you actually own the masters this time.", rarity: "common", events: ["repeat"] },
+    { id: "repeat-groupchat", song: "exile", era: "folklore", text: "I think I've seen this board before... and I didn't like the ending.", rarity: "common", events: ["repeat"] },
+    { id: "repeat-persistence", song: "We Are Never Ever Getting Back Together", era: "red", text: "You said you were never ever clicking Replay... like, ever. Yet here we are.", rarity: "common", events: ["repeat"] },
+    { id: "wrong-flag", song: "Cornelia Street", era: "lover", text: "That flag was pure Clownelia Street. Never walk that tile again.", rarity: "common", events: ["mistake"] },
+    { id: "wrong-flags", song: "Guilty as Sin?", era: "ttpd", text: "Flagged the wrong square with full confidence. Guilty as sin.", rarity: "rare", events: ["mistake"] },
+
+    // --- RANDOM & ULTRA-RARE EASTER EGGS ---
+    { id: "midnight-bonus", song: "Lavender Haze", era: "midnights", text: "Meet me at midnight. Just stay in that Lavender Haze and ignore the timer.", rarity: "rare", events: ["random"] },
+    { id: "bracelet-reward", song: "You're On Your Own, Kid", era: "midnights", text: "Make the friendship bracelets, take the moment and taste it—then click safely.", rarity: "rare", events: ["random"] },
+    { id: "surprise-song", song: "Acoustic Set", era: "1989", text: "Surprise Song unlocked: 'Clicking a Mine on Move 2 (10 Minute Version) (From The Vault)'.", rarity: "rare", events: ["random"] },
+    { id: "clowning-prediction", song: "Five Holes in the Fence", era: "lover", text: "Overanalyzing safe tiles like Swifties counted five holes in the fence. Peak clownery.", rarity: "rare", events: ["random", "mistake"] },
+    { id: "no-its-becky", song: "No, It's Becky", era: "1989", text: "Did you just click a mine? No, it's Becky.", rarity: "ultra", events: ["random"] },
+    { id: "woodvale-whisper", song: "Woodvale", era: "folklore", text: "You unlocked Woodvale—the third sister album that totally exists if you squint hard enough.", rarity: "ultra", events: ["woodvale"] },
+    { id: "easter-egg-13", song: "Lucky 13", era: "fearless", text: "13th milestone hit! Don't act surprised—Taylor planned this Easter egg in 2021.", rarity: "ultra", events: ["milestone"] },
+    { id: "easter-egg-snake", song: "...Ready For It?", era: "reputation", text: "Karyn the giant tour snake just slithered onto the board. Are you ready for it?", rarity: "ultra", events: ["streak-loss"] },
+    { id: "easter-egg-eras", song: "The 22 Hat", era: "red", text: "You just got handed the 22 hat at the end of the runway. Iconic behavior.", rarity: "ultra", events: ["win", "random"] }
 ];
 
 const achievementDefinitions = {
     reputation: "The Reputation Era 🐍",
-    comeback: "The 1989 Comeback",
-    prophecy: "The Prophecy",
-    bejeweled: "Bejeweled ✨",
-    erasTour: "The Eras Tour",
-    lucky13: "The Lucky 13",
-    clownelia: "Clownelia Street 🤡",
-    torturedPoet: "The Tortured Poet",
-    longStoryShort: "Long Story Short",
-    woodvale: "Woodvale"
+    comeback: "The 1989 Comeback 🕊️",
+    prophecy: "Change The Prophecy 🔮",
+    bejeweled: "Still Bejeweled ✨",
+    erasTour: "Survived The Great War 🎟️",
+    lucky13: "Lucky Number 13 🎲",
+    clownelia: "Mayor of Clownelia Street 🤡",
+    torturedPoet: "Chairman of the TTPD 🖋️",
+    longStoryShort: "Long Story Short, I Survived 🍂",
+    woodvale: "Woodvale Truther 🌲"
 };
 
 const progressStorageKey = "minesweeper-swiftie-progress-v1";
 const recentReferenceIds = [];
 const eraNames = {
     fearless: "Fearless",
+    "speak-now": "Speak Now",
     red: "Red",
     "1989": "1989",
     reputation: "Reputation",
@@ -644,6 +672,27 @@ function showSwiftieReference(reference) {
     resultCopy.textContent = reference.text;
 }
 
+function showResultImage(won) {
+    const outcome = won ? "win" : "loss";
+    const folder = won ? "happyTaylor" : "sadTaylor";
+    const candidates = resultImages[outcome].filter(
+        image => image !== lastResultImage[outcome]
+    );
+    const imageName = candidates[Math.floor(Math.random() * candidates.length)];
+    lastResultImage[outcome] = imageName;
+
+    const image = document.createElement("img");
+    image.src = `${folder}/${encodeURIComponent(imageName)}`;
+    image.alt = "";
+    image.className = "result-image";
+    image.addEventListener("error", () => {
+        image.remove();
+        resultIcon.textContent = won ? "🎉" : "💥";
+        resultDetail.textContent += " Couldn't load the result image.";
+    });
+    resultIcon.replaceChildren(image);
+}
+
 function finishGame(won, exploded = null) {
     if (gameOver) return;
     gameOver = true;
@@ -674,15 +723,6 @@ function finishGame(won, exploded = null) {
     }
 
     resultIcon.textContent = "";
-    if (won) {
-        resultIcon.textContent = "🎉";
-    } else {
-        const boomImage = document.createElement("img");
-        boomImage.src = "Boom.png";
-        boomImage.alt = "";
-        boomImage.className = "result-boom-image";
-        resultIcon.append(boomImage);
-    }
     resultTitle.textContent = won
         ? outcome.newBest ? "New Personal Best!" : "You Won!"
         : outcome.lossStreak >= 5
@@ -700,6 +740,7 @@ function finishGame(won, exploded = null) {
         : details;
     const progressMessages = [progressNotice, progressSaveNotice].filter(Boolean);
     if (progressMessages.length) resultDetail.textContent += ` ${progressMessages.join(" ")}`;
+    showResultImage(won);
     resultAchievements.textContent = outcome.newlyUnlocked.length
         ? `Achievement unlocked: ${outcome.newlyUnlocked.join(" · ")}`
         : "";
