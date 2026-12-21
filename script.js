@@ -369,19 +369,36 @@ function getCellFromEvent(event) {
 }
 
 function placeMines(safeRow, safeColumn) {
-    let minesPlaced = 0;
-    while (minesPlaced < totalMines) {
-        const row = Math.floor(Math.random() * rows);
-        const column = Math.floor(Math.random() * columns);
+    let hasNeighboringMine = false;
+    do {
+        board.forEach(boardRow => {
+            boardRow.forEach(cell => {
+                cell.isMine = false;
+                cell.neighborMines = 0;
+            });
+        });
 
-        if (
-            !board[row][column].isMine &&
-            (row !== safeRow || column !== safeColumn)
-        ) {
-            board[row][column].isMine = true;
-            minesPlaced++;
+        let minesPlaced = 0;
+        while (minesPlaced < totalMines) {
+            const row = Math.floor(Math.random() * rows);
+            const column = Math.floor(Math.random() * columns);
+
+            if (
+                !board[row][column].isMine &&
+                (row !== safeRow || column !== safeColumn)
+            ) {
+                board[row][column].isMine = true;
+                minesPlaced++;
+            }
         }
-    }
+
+        hasNeighboringMine = directions.some(([rowOffset, columnOffset]) => {
+            const neighborRow = safeRow + rowOffset;
+            const neighborColumn = safeColumn + columnOffset;
+            return isInsideBoard(neighborRow, neighborColumn) &&
+                board[neighborRow][neighborColumn].isMine;
+        });
+    } while (!hasNeighboringMine);
 
     minesInitialized = true;
 }
